@@ -49,7 +49,7 @@
             <th>Client</th>
             <th>Pieces</th>
             <th class="num">Net</th>
-            <th class="num">Total</th>
+            <th class="num">Payable</th>
             <th>Status</th>
             <th></th>
           </tr>
@@ -86,7 +86,7 @@
                 <span class="sub"><%= pluralize(lines.size, 'piece') %></span>
               </td>
               <td class="num wt"><%= '%.2f' % net %><span>g</span></td>
-              <td class="num gold"><%= format_rupees(bill[:total]) %></td>
+              <td class="num gold"><%= format_rupees(bill[:payable]) %></td>
               <td>
                 <span class="status-pill is-<%= o.status %>"><%= o.status.to_s.titleize %></span>
                 <% if o.status == 'pending' && bill[:remaining].to_f.positive? %>

@@ -47,7 +47,7 @@ class OrdersController < ApplicationController
 
     paid_today = Order.where(status: 'paid', sale_date: Time.zone.today)
                       .includes(:line_items, :payments)
-    @today_total = Paise.rupees(paid_today.sum(&:total_cents))
+    @today_total = Paise.rupees(paid_today.sum(&:payable_cents))
     render template: 'orders/index'
   end
 
