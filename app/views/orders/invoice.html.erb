@@ -105,7 +105,7 @@
       box-shadow: 0 40px 80px rgba(0,0,0,0.45), 0 0 0 1px rgba(201,162,39,0.35);
       overflow: hidden;
     }
-    .sheet.is-packed { padding: 8mm 9mm 7mm; }
+    .sheet.is-packed { padding: 7mm 8.5mm 6mm; }
     .sheet::before, .sheet::after {
       content: "";
       pointer-events: none;
@@ -220,7 +220,7 @@
       gap: 14px;
       margin: 10px 0 10px;
     }
-    .sheet.is-packed .kicker { margin: 8px 0; }
+    .sheet.is-packed .kicker { margin: 5px 0; }
     .kicker span {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 22px;
@@ -244,7 +244,7 @@
       padding: 8px 0 10px;
       border-bottom: 1px solid rgba(201,162,39,0.28);
     }
-    .sheet.is-packed .meta { margin-bottom: 8px; padding-bottom: 8px; gap: 12px 18px; }
+    .sheet.is-packed .meta { margin-bottom: 6px; padding: 4px 0 6px; gap: 10px 16px; }
     .meta-kicker {
       display: block;
       margin: 0 0 3px;
@@ -302,8 +302,8 @@
       vertical-align: top;
       font-size: 12px;
     }
-    .sheet.is-packed table.pieces th { padding: 5px 6px; }
-    .sheet.is-packed table.pieces td { padding: 5px 6px; font-size: 11px; }
+    .sheet.is-packed table.pieces th { padding: 4px 6px; }
+    .sheet.is-packed table.pieces td { padding: 4px 6px; font-size: 11px; }
     table.pieces td .name {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-size: 16px;
@@ -311,8 +311,10 @@
       color: var(--navy);
     }
     .sheet.is-packed table.pieces td .name { font-size: 13px; }
-    .sheet.is-packed .formula { display: none; }
     table.pieces td .sub { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+    table.pieces td .formula { margin-top: 3px; }
+    .sheet.is-packed table.pieces td .sub { margin-top: 1px; font-size: 10px; line-height: 1.3; }
+    .sheet.is-packed table.pieces td .formula { display: block; margin-top: 1px; font-size: 10px; line-height: 1.3; }
     table.pieces td .gold { color: var(--gold); font-weight: 700; }
     .weights {
       display: flex;
@@ -336,6 +338,10 @@
     }
     .words b { color: var(--navy); display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0.02em; }
     .pay-list { margin-top: 12px; width: 100%; border-collapse: collapse; font-size: 11px; }
+    .sheet.is-packed .pay-list { margin-top: 6px; }
+    .sheet.is-packed .pay-list th,
+    .sheet.is-packed .pay-list td { padding: 4px 0; }
+    .sheet.is-packed .bank { margin-top: 6px; }
     .pay-list th, .pay-list td { padding: 6px 0; text-align: left; border-bottom: 1px solid rgba(201,162,39,0.18); }
     .pay-list .num { text-align: right; }
     .receipt-link { color: #c9a227; font-weight: 700; text-decoration: none; }
@@ -358,7 +364,7 @@
       padding: 8px 8px 8px 0;
       border-bottom: 1px solid rgba(201,162,39,0.18);
     }
-    .sheet.is-packed .sum div { padding: 6px 6px 6px 0; font-size: 12px; }
+    .sheet.is-packed .sum div { padding: 4px 6px 4px 0; font-size: 12px; }
     .sum div b {
       color: var(--navy);
       font-variant-numeric: tabular-nums;
@@ -410,10 +416,10 @@
       gap: 24px;
       margin-top: 18px;
     }
-    .sheet.is-packed .sign { margin-top: 10px; }
+    .sheet.is-packed .sign { margin-top: 8px; }
     .sign div { width: 42%; }
     .sign p { margin: 0 0 28px; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-    .sheet.is-packed .sign p { margin-bottom: 16px; }
+    .sheet.is-packed .sign p { margin-bottom: 12px; }
     .sign .line { border-top: 1px solid var(--navy); padding-top: 6px; font-size: 11px; color: var(--navy); }
     .legal {
       margin-top: 16px;
@@ -446,7 +452,7 @@
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
-      @page { size: A4 portrait; margin: 6mm; }
+      @page { size: A4 portrait; margin: 5mm; }
       .head { grid-template-columns: minmax(0, 1fr) auto !important; }
       .head-side { text-align: center !important; }
       .meta { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; }
