@@ -448,11 +448,21 @@
         box-shadow: none;
         width: auto;
         min-height: 0;
-        max-height: 285mm;
+        max-height: none;
+        overflow: visible;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
       }
       @page { size: A4 portrait; margin: 5mm; }
+      table.pieces thead { display: table-header-group; }
+      table.pieces tr,
+      .weights,
+      .sum,
+      .sum .grand,
+      .sign,
+      .thanks,
+      .legal { break-inside: avoid; page-break-inside: avoid; }
+      .foot-grid > div { break-inside: avoid; page-break-inside: avoid; }
       .head { grid-template-columns: minmax(0, 1fr) auto !important; }
       .head-side { text-align: center !important; }
       .meta { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important; }
