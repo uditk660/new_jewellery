@@ -23,6 +23,10 @@
   client = @order.customer
   bill_no = @order.invoice_number.presence || format('INV-%03d', @order.id)
   bill = @order.bill_breakdown
+  old_due_bills = @order.prior_due_orders
+  old_due_cents = old_due_bills.sum { |o| o.remaining_cents.to_i }
+  net_payable_cents = bill[:payable_cents] + old_due_cents
+  current_due_cents = bill[:remaining_cents] + old_due_cents
   lines = @order.line_items.to_a
   gross_total = @order.total_gross_grams
   net_total = @order.total_net_grams
@@ -396,6 +400,16 @@
       font-variant-numeric: lining-nums tabular-nums;
       font-feature-settings: "lnum" 1, "tnum" 1;
     }
+    .sum .old-due span { color: #6e2430; font-weight: 700; }
+    .sum .old-due span small {
+      display: block;
+      margin-top: 2px;
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .sum .old-due b { color: #6e2430; white-space: nowrap; }
     .sum .last { border-bottom: 0; }
     .sum .paid span { color: #3f5d3a; font-weight: 700; }
     .sum .paid b { color: #3f5d3a; font-weight: 800; }
@@ -605,7 +619,7 @@
       <div>
         <div class="words">
           Amount in words
-          <b><%= rupees_in_words(bill[:payable]) %></b>
+          <b><%= rupees_in_words(Paise.rupees(net_payable_cents)) %></b>
         </div>
         <% if bank || ac_no || ifsc %>
           <p class="bank">
@@ -661,11 +675,20 @@
           <div><span>CGST <%= '%.2f' % bill[:cgst_rate] %>%</span><b><%= format_rupees(bill[:cgst]) %></b></div>
           <div><span>SGST <%= '%.2f' % bill[:sgst_rate] %>%</span><b><%= format_rupees(bill[:sgst]) %></b></div>
         <% end %>
-        <div><span>Bill total</span><b><%= format_rupees(bill[:total]) %></b></div>
+        <% if old_due_cents.positive? %>
+          <div class="old-due">
+            <span>
+              Old due
+              <small><%= old_due_bills.map { |o| "#{o.invoice_number.presence || format('INV-%03d', o.id)} #{format_rupees(Paise.rupees(o.remaining_cents))}" }.join(' · ') %></small>
+            </span>
+            <b>+<%= format_rupees(Paise.rupees(old_due_cents)) %></b>
+          </div>
+        <% end %>
+        <div><span>Bill total</span><b><%= format_rupees(Paise.rupees(bill[:total_cents] + old_due_cents)) %></b></div>
         <div><span>Round off</span><b><%= bill[:round_off_cents].negative? ? '−' : '+' %><%= format_rupees(bill[:round_off_cents].abs / 100.0) %></b></div>
-        <div class="grand"><span>Net payable</span><b><%= format_rupees(bill[:payable]) %></b></div>
+        <div class="grand"><span>Net payable</span><b><%= format_rupees(Paise.rupees(net_payable_cents)) %></b></div>
         <div class="paid"><span>Paid</span><b><%= format_rupees(bill[:paid]) %></b></div>
-        <div class="remain last <%= 'is-settled' if bill[:remaining_cents].to_i.zero? %>"><span>Remaining (बाकी)</span><b><%= format_rupees(bill[:remaining]) %></b></div>
+        <div class="remain last <%= 'is-settled' if current_due_cents.zero? %>"><span>Current Due (बाकी)</span><b><%= format_rupees(Paise.rupees(current_due_cents)) %></b></div>
       </aside>
     </div>
 

@@ -111,6 +111,22 @@ class Order < ActiveRecord::Base
     LIVE_STATUSES.include?(status.to_s)
   end
 
+  def bill_sort_key
+    [sale_date || created_at&.to_date || Time.zone.today, id.to_i]
+  end
+
+  # The client's earlier pending bills that still owe money (old dues on this invoice).
+  # Same order as khata deposits: sale date, then bill number.
+  def prior_due_orders
+    return [] unless customer
+
+    mine = bill_sort_key
+    customer.orders.includes(:payments, :line_items).to_a
+            .select { |o| o.id != id && o.status.to_s == 'pending' && (o.bill_sort_key <=> mine).negative? }
+            .select { |o| o.remaining_cents.positive? }
+            .sort_by(&:bill_sort_key)
+  end
+
   # Figures for the bill card, invoice and payment desk. Rupee values are exact
   # paise / 100, so formatting to two decimals never re-rounds.
   def bill_breakdown
